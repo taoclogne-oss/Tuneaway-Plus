@@ -1,0 +1,14 @@
+Tuneaway — tous droits réservés.
+
+Copyright (c) 2026 l'éditeur de Tuneaway (tuneaway.app@gmail.com)
+
+Ce dépôt est public pour que le site et l'appli puissent être fabriqués et essayés. Cela ne donne aucun droit :
+sans accord écrit, il est interdit de copier, modifier, republier, vendre ou exploiter le code, les dessins
+(platines, disques, logos), les textes du Musée, le nom ou le logo de Tuneaway, en tout ou en partie.
+
+All rights reserved. This repository is public only so that the site and app can be built and tested.
+No permission is granted to copy, modify, redistribute, sell or use any part of it without written consent.
+
+Restent sous leurs propres licences : les modules listés dans package.json, les polices Inter Tight et JetBrains Mono
+(SIL Open Font License), les images et musiques du Musée (domaine public ou Creative Commons, créditées dans l'appli),
+les données de Wikidata et MusicBrainz. Les extraits, pochettes et marques appartiennent à leurs titulaires.

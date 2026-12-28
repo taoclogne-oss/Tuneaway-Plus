@@ -1,0 +1,88 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway utilise l'appareil photo pour lire le code-barres d'un disque et pour ta photo de profil."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway uses the camera to read a record barcode and for your profile photo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway usa la cámara para leer el código de barras de un disco y para tu foto de perfil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway nutzt die Kamera, um den Barcode einer Platte zu lesen, und für dein Profilfoto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway usa la fotocamera per leggere il codice a barre di un disco e per la tua foto del profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レコードのバーコードの読み取りとプロフィール写真のためにカメラを使います。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway enregistre dans tes photos les images que tu choisis de garder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway saves to your photos the images you choose to keep."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway guarda en tus fotos las imágenes que eliges conservar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway speichert die Bilder, die du behalten willst, in deinen Fotos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuneaway salva nelle tue foto le immagini che scegli di conservare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存を選んだ画像を写真に追加します。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tuneaway</title>
+<style>html,body{margin:0;background:#09090B;color-scheme:dark}</style></head><body><div id="b"></div>
+<script>
+/* PONT ANTI-ROBOT : le test de Cloudflare (Turnstile) n'accepte que nos adresses https ; l'appli le montre donc dans ce cadre et reçoit le jeton.
+   La clé ci-dessous est la clé PUBLIQUE du site. Il n'obéit qu'à l'appli Tuneaway (et à nos essais sur l'ordinateur). */
+(function(){
+  var OK=/^(capacitor:\/\/localhost|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?|https:\/\/(tuneaway|taoclogne-oss)\.github\.io)$/,who=null,id=null,box=document.getElementById("b");
+  function say(o){if(who)parent.postMessage(Object.assign({pont:"robot"},o),who);}
+  function start(){
+    var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tnReady";s.async=true;s.onerror=function(){say({k:"fail"});};
+    window.tnReady=function(){try{id=turnstile.render(box,{sitekey:"0x4AAAAAAGijUUklsevKJi53",theme:"dark",appearance:"interaction-only",size:"flexible",
+      callback:function(t){say({k:"token",token:t});},"expired-callback":function(){say({k:"old"});},"error-callback":function(c){say({k:"fail",code:String(c||"")});return true;}});}catch(e){say({k:"fail"});}};
+    document.head.appendChild(s);
+    new ResizeObserver(function(){say({k:"size",h:Math.min(120,Math.ceil(box.getBoundingClientRect().height))});}).observe(box);
+  }
+  addEventListener("message",function(e){
+    var m=e.data;if(e.source!==parent||!OK.test(e.origin)||!m||m.pont!=="robot")return;var first=!who;who=e.origin;
+    if(m.k==="start"&&first)start();else if(m.k==="again"&&id!==null){try{turnstile.reset(id);}catch(x){}}
+  });
+  if(parent!==window)parent.postMessage({pont:"robot",k:"here"},"*");
+})();
+</script></body></html>
