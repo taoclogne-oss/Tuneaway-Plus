@@ -1,4 +1,4 @@
-import{a as e,c as t,d as n,l as r,m as i,n as a,u as o}from"./mondial-Bbj8zo2i.js";import{$t as s,L as c,Ot as l,P as u,Pt as d,X as f,_ as ee,cn as p,en as m,h,ln as g,on as _,p as te,sn as v}from"./logo-Blz2XDCg.js";import{t as y}from"./net-BIeADcb1.js";import{i as ne}from"./join-B7S6KIIs.js";var b=new Map(`sugarbabe|songs
+import{a as e,c as t,d as n,l as r,m as i,n as a,u as o}from"./mondial-BFHqo2qq.js";import{$t as s,L as c,Ot as l,P as u,Pt as d,X as f,_ as ee,cn as p,en as m,h,ln as g,on as _,p as te,sn as v}from"./logo-D5Dz1zsD.js";import{t as y}from"./net-2cIJ92L4.js";import{i as ne}from"./join-DSPkG3oo.js";var b=new Map(`sugarbabe|songs
 haruomihosono|tropicaldandy|1830593481|FR|Music211/v4/e6/52/c4/e652c435-c98d-84c3-6e14-d72d243185b0/2108.jpg
 minakoyoshida|flapper|1536910960|FR|Music115/v4/53/0d/be/530dbe9a-a978-0f7f-afae-74ef3f40d6b5/jacket_MHXX01015B00Z_550.jpg
 taekoonuki|sunshower|1481223997|FR|Music125/v4/9c/3b/43/9c3b4304-fbbc-9967-ba5f-6fa9d7e4b30a/CRCPX-20462-WW.jpg
