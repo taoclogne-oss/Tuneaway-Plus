@@ -1,6 +1,7 @@
 /* =====================================================================
    LÉGAL — Réglages › « Légal » : mentions légales, confidentialité, conditions d'utilisation (6 langues).
-   · Éditeur non professionnel : il garde l'anonymat (LCEN art. 6), l'hébergeur est nommé.
+   · Tant que rien n'est vendu : éditeur non professionnel, il garde l'anonymat (LCEN art. 6), l'hébergeur est nommé.
+   · Dès qu'Apple encaisse (APPLE_READY) : l'identité du vendeur (seller.ts) et les conditions de vente s'affichent à la place.
    · Pas de bandeau cookies : seul le stockage nécessaire au service est utilisé, aucun pistage.
    · Âge minimum 15 ans pour créer un compte (majorité numérique en France).
    · Avis masqué après signalements : l'auteur le voit et peut contester (DSA art. 16-17).
@@ -11,9 +12,12 @@ import {el, btn, link, openSheet} from "../../core/dom";
 import {t as T, tk, nb} from "../../i18n/i18n";
 import {fullOn} from "../../data/youtube";
 import {anyAffiliate, supportUrl} from "../money/money";
+import {NATIVE} from "../../app/native";
+import {APPLE_READY} from "../plus/till";
+import {SELLER} from "./seller";
 
 /** version des textes acceptés à l'inscription (gardée dans le compte) */
-export const LEGAL_VERSION = "2026-12-26";
+export const LEGAL_VERSION = "2026-12-28";
 /** adresse de contact publique du projet (jamais l'adresse personnelle de l'éditeur) */
 export const CONTACT = "tuneaway.app@gmail.com";
 
@@ -60,6 +64,29 @@ const PAGES: Record<LegalPage, Block[]> = {
   ],
 };
 
+/* ---------- Tuneaway+ ---------- */
+const PLUS_WHAT = tk("Tuneaway+ ouvre tout le Musée, toutes les platines, tous les matériaux, styles de disque et logos, et des playlists sans limite. Le reste de l'appli est gratuit, avec ou sans Tuneaway+.");
+const PLUS_TEST = tk("Dans cette version, Tuneaway+ est à l'essai : rien n'est vendu, aucun paiement n'est possible.");
+/** conditions de vente et achats : montrés seulement quand Apple encaisse vraiment */
+const SALE: Block[] = [
+  [tk("Prix et paiement"), tk("Le prix, la durée et l'essai gratuit sont affichés avant l'achat, taxes comprises. Le paiement passe par ton compte Apple : Tuneaway ne voit jamais ta carte.")],
+  [tk("Renouvellement et arrêt"), tk("L'abonnement se renouvelle tout seul, sauf si tu l'arrêtes au moins 24 heures avant la fin de la période. Tu l'arrêtes quand tu veux, sans frais : Réglages › Tuneaway+ › Gérer. Tu gardes Tuneaway+ jusqu'à la fin de la période payée. Fondateur se paie une seule fois et n'arrête pas un abonnement en cours : pense à l'arrêter.")],
+  [tk("Changer d'avis"), tk("Dans l'Union européenne, tu as 14 jours après l'achat pour changer d'avis, sans donner de raison. La demande et le remboursement passent par Apple, qui encaisse l'achat : reportaproblem.apple.com. Si ça bloque, écris-nous.")],
+  [tk("Garantie et litige"), tk("La loi garantit que ce que tu paies fonctionne comme annoncé (garantie légale de conformité). En cas de problème, écris-nous d'abord. Sans accord, tu peux saisir gratuitement un médiateur de la consommation : {0}.")]
+];
+const BOUGHT: Block = [tk("Tes achats"), tk("Apple indique seulement à l'appli ce qui est payé avec ton compte Apple. Cette information reste sur ton téléphone ; ni ton nom, ni ta carte ne nous sont donnés.")];
+const HOST_APP = tk("L'appli est fournie par l'App Store d'Apple. Deux pages qu'elle utilise (lecteur YouTube, vérification anti-robot) sont hébergées par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.");
+/** le vendeur, en clair ; jamais inventé (seller.ts) */
+const sellerText = () => (SELLER ? [SELLER.name, SELLER.address, "SIRET " + SELLER.siret, SELLER.phone, CONTACT].join(" · ") : "");
+/** les textes d'un onglet, selon qu'on est sur le site ou dans l'appli, et que Tuneaway+ est à l'essai ou en vente */
+export function pageOf(p: LegalPage, sale = APPLE_READY, app = NATIVE): Block[] {
+  const L = PAGES[p].slice();
+  if (p === "mentions") { if (sale) L[0] = [tk("Vendeur"), sellerText()]; if (app) L[1] = [tk("Hébergement"), HOST_APP]; }
+  if (p === "privacy" && sale) L.splice(3, 0, BOUGHT);
+  if (p === "terms") L.splice(1, 0, ["Tuneaway+", PLUS_WHAT], ...(sale ? SALE : [["", PLUS_TEST] as Block]));
+  return L;
+}
+
 const YT = tk("Écoute avec YouTube");
 const NO_CONTACT = tk("L'adresse de contact du projet arrive bientôt. En attendant : supprimer ton compte se fait dans Réglages › Compte, et « Signaler » est dans la Communauté.");
 
@@ -73,17 +100,17 @@ export function openLegal(page: LegalPage = "mentions") {
   const draw = () => {
     seg.querySelectorAll<HTMLButtonElement>("button").forEach(b => { const on = b.dataset.p === cur; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     body.textContent = "";
-    const add = (h: string, p: string) => { const s = el("section", "legal-sec"); s.append(el("h3", "", h), el("p", "", p)); body.appendChild(s); };
-    PAGES[cur].forEach(([h, p, yt]) => {
+    const add = (h: string, p: string) => { const s = el("section", "legal-sec"); if (h) s.append(el("h3", "", h)); s.append(el("p", "", p)); body.appendChild(s); };
+    pageOf(cur).forEach(([h, p, yt]) => {
       if (h === YT && !fullOn()) return;
-      add(T(h), nb(T(p) + (yt && fullOn() ? " " + T(yt) : "")));
+      add(h && T(h), nb((p && T(p, {0: SELLER?.mediator || ""})) + (yt && fullOn() ? " " + T(yt) : "")));
       if (h === YT) { const d = el("p", "legal-links"); d.append(link("", T("Conditions de YouTube") + " ↗", "https://www.youtube.com/t/terms"), " · ", link("", T("Confidentialité de Google") + " ↗", "https://policies.google.com/privacy")); body.lastElementChild!.appendChild(d); }
     });
     /* dons et affiliation : annoncés seulement quand ils sont allumés (money/config.ts) */
     if (cur === "terms" && anyAffiliate()) add(T("Liens affiliés"), nb(T("Certains liens (Apple Music, enseignes de disques) sont des liens affiliés : si tu achètes ou t'abonnes après les avoir touchés, Tuneaway peut recevoir une petite commission, sans aucun surcoût pour toi.")));
     if (cur === "terms" && supportUrl()) add(T("Dons"), nb(T("Les dons sont libres et ne débloquent aucune fonction. Ils passent par un service externe, qui applique ses propres conditions.")));
     add(T("Contact"), CONTACT || nb(T(NO_CONTACT)));          // l'adresse du projet, ou en attendant ce qui existe déjà dans l'app
-    body.appendChild(el("p", "legal-date", T("Mise à jour : {0}", {0: "26/12/2026"})));
+    body.appendChild(el("p", "legal-date", T("Mise à jour : {0}", {0: "28/12/2026"})));
   };
   TABS.forEach(([id, name]) => { const b = btn(null, T(name), () => { cur = id; draw(); body.scrollIntoView({block: "nearest"}); }); b.dataset.p = id; b.setAttribute("role", "tab"); seg.appendChild(b); });
   root.append(seg, body);

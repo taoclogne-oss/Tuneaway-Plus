@@ -86,13 +86,22 @@ export function openPlus(o: {look?: {name: string; pic?: HTMLElement | null}; fo
 /** badge du profil */
 export const founderBadge = () => (isFounder() ? el("span", "plusb f", T("Fondateur")) : null);
 
-/** Réglages : une ligne, tout en haut */
+/** Réglages : une ligne, tout en haut ; elle suit le droit même s'il change ailleurs dans la page (un cadenas touché plus bas) */
 export function drawPlus(b: HTMLElement, redraw: () => void) {
-  const r = right(), d = el("button", "plus-row"), t = el("span"); d.type = "button";
-  const sub = !isPlus() ? T("Tout le Musée, toutes les platines, tous les disques") : r!.kind === "fondateur" ? T("Fondateur, à vie") : T("Jusqu'au {0}", {0: fmtDate(new Date(r!.end!), {day: "numeric", month: "long", year: "numeric"})});
-  t.append(el("b", "", "Tuneaway+"), el("i", "", sub)); d.append(t, el("strong", "", isPlus() ? (r!.kind === "fondateur" && !r!.test ? T("Merci") : T("Gérer")) : T("Découvrir")));
-  d.addEventListener("click", () => { if (!isPlus()) { openPlus({then: redraw}); return; } if (r!.kind === "fondateur" && !r!.test) return; if (r!.test) { setRight(null); toast(T("Retour au gratuit")); redraw(); return; } void till().manage(); });
-  if (isPlus() && r!.test) d.querySelector("strong")!.textContent = T("Repasser en gratuit");
-  b.appendChild(d);
+  const d = el("button", "plus-row"), sub = el("i"), act = el("strong"), t = el("span"); d.type = "button";
+  t.append(el("b", "", "Tuneaway+"), sub); d.append(t, act);
+  const paint = () => {
+    const r = isPlus() ? right() : null;
+    sub.textContent = !r ? T("Tout le Musée, toutes les platines, tous les disques") : r.kind === "fondateur" ? T("Fondateur, à vie") : T("Jusqu'au {0}", {0: fmtDate(new Date(r.end!), {day: "numeric", month: "long", year: "numeric"})});
+    act.textContent = !r ? T("Découvrir") : r.test ? T("Repasser en gratuit") : r.kind === "fondateur" ? T("Merci") : T("Gérer");
+  };
+  d.addEventListener("click", () => {
+    const r = isPlus() ? right() : null;
+    if (!r) openPlus({then: redraw});
+    else if (r.test) { setRight(null); toast(T("Retour au gratuit")); redraw(); }
+    else if (r.kind !== "fondateur") void till().manage();
+  });
+  const off = onPlus(() => { if (d.isConnected) paint(); else off(); });
+  paint(); b.appendChild(d);
 }
 export {onPlus};

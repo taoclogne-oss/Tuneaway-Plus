@@ -10,6 +10,11 @@ final class TuneawayViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(IconePlugin())
         webView?.allowsBackForwardNavigationGestures = false
         webView?.scrollView.bounces = false
+        // iOS 26 et plus : pas d'ombre du système par-dessus le haut et le bas de l'écran
+        if #available(iOS 26.0, *) {
+            webView?.scrollView.topEdgeEffect.isHidden = true
+            webView?.scrollView.bottomEdgeEffect.isHidden = true
+        }
     }
 }
 

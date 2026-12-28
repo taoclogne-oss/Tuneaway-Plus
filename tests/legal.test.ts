@@ -53,4 +53,13 @@ describe("pages légales", () => {
     expect(opened).toBe(0);
     expect(sheet().querySelector(".seg .on")?.textContent).toBe("Conditions");
   });
+
+  it("Tuneaway+ : à l'essai, rien n'est vendu et c'est écrit ; aucune vente possible sans l'identité du vendeur", async () => {
+    const lg = await fresh(), {APPLE_READY} = await import("../src/features/plus/till"), {SELLER} = await import("../src/features/legal/seller");
+    if (APPLE_READY) { expect(SELLER).not.toBeNull(); Object.values(SELLER!).forEach(v => expect(v.trim()).not.toBe("")); }
+    else { lg.openLegal("terms"); expect(txt(sheet())).toContain("aucun paiement n'est possible"); expect(txt(sheet())).not.toContain("reportaproblem"); }
+    const all = lg.pageOf("terms", true).map(b => b[1]).join(" ");
+    for (const w of ["taxes comprises", "24 heures", "Gérer", "14 jours", "garantie légale de conformité", "médiateur"]) expect(all).toContain(w);
+    expect(lg.pageOf("mentions", true)[0][1]).not.toContain("anonymat"); expect(lg.pageOf("mentions", false, true)[1][1]).toContain("App Store"); expect(lg.pageOf("privacy", true).some(b => b[0] === "Tes achats")).toBe(true);
+  });
 });

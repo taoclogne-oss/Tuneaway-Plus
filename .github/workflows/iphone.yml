@@ -39,12 +39,17 @@ jobs:
           APP=$(find build/Build/Products -name "*.app" -maxdepth 2 | head -1); du -sh "$APP" | tee sortie/taille.txt
           xcrun simctl install "$ID" "$APP"; xcrun simctl launch "$ID" io.github.tuneaway.app
           D=$(xcrun simctl get_app_container "$ID" io.github.tuneaway.app data)
-          for i in $(seq 1 75); do
-            sleep 3; xcrun simctl io "$ID" screenshot --type=jpeg "sortie/$(printf %03d $((i*3))).jpg" > /dev/null 2>&1 || true
+          FIN=$((SECONDS+420)); VU=""
+          while [ $SECONDS -lt $FIN ]; do
+            sleep 1; P=$(cat "$D/Documents/photo.txt" 2>/dev/null || true)
+            if [ -n "$P" ] && [ "$P" != "$VU" ]; then
+              xcrun simctl io "$ID" screenshot --type=jpeg "sortie/$P.jpg" > /dev/null 2>&1 || true
+              VU="$P"; printf %s "$P" > "$D/Documents/ok.txt"
+            fi
             cp "$D/Documents/essai.json" sortie/essai.json 2>/dev/null || true
             grep -q '"done": true' sortie/essai.json 2>/dev/null && break
           done
-          xcrun simctl spawn "$ID" log show --last 6m --predicate 'process == "App"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | tail -60 > sortie/journal.txt || true
+          xcrun simctl spawn "$ID" log show --last 6m --predicate 'process == "App" AND (eventMessage CONTAINS "SandboxExtension" OR eventMessage CONTAINS "TCC" OR messageType == fault)' --style compact 2>/dev/null | tail -30 > sortie/journal.txt || true
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i "^App" > sortie/plantages.txt || true
       - name: Garder les résultats
         if: always()

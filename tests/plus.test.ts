@@ -113,4 +113,10 @@ describe("Tuneaway+ : la caisse d'Apple", () => {
     expect(bestRight([tx("an", {expirationDate: "2028-01-01T00:00:00Z"}), tx("fondateur")], NOW)).toMatchObject({kind: "fondateur", end: null});
     expect(bestRight([{productIdentifier: "autre", purchaseDate: "2027-01-01T00:00:00Z"}], NOW)).toBeNull(); expect(bestRight([tx("mois")], NOW)).toBeNull();
   });
+
+  it("Réglages : la ligne suit le droit pris ailleurs, sans être redessinée", async () => {
+    const {drawPlus} = await import("../src/features/plus/ui-plus"), P = await import("../src/features/plus/plus"), box = document.createElement("div"); document.body.append(box); P.setRight(null);
+    drawPlus(box, () => {}); expect(box.textContent).toContain("Découvrir"); P.setRight({kind: "an", at: 1, end: Date.now() + 9e8, test: true}); expect(box.textContent).toContain("Repasser en gratuit");
+    box.querySelector("button")!.click(); expect(P.isPlus()).toBe(false); expect(box.textContent).toContain("Découvrir"); box.remove();
+  });
 });
