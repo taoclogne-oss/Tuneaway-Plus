@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Tuneaway</title>
+<style>html,body{margin:0;min-height:100%;background:#09090B;color:#F4F4F5;font:18px/1.4 -apple-system,system-ui,sans-serif}main{min-height:100dvh;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:480px;margin:auto}h1{margin:0;font-size:36px;letter-spacing:-.03em;line-height:1.05}a{display:block;padding:18px;background:#FF6B1F;color:#09090B;font-weight:650;text-align:center;text-decoration:none}</style></head>
+<body><main><h1 id="t">Discogs a répondu</h1><a id="a" href="tuneaway://discogs">Revenir dans Tuneaway</a></main>
+<script>
+/* Retour de Discogs quand la liaison est partie de l'appli iPhone : un bouton qui la rouvre (elle vient alors chercher la réponse elle-même ; rien de secret ne passe par ici). */
+var W={en:["Discogs has replied","Back to Tuneaway"],es:["Discogs ha respondido","Volver a Tuneaway"],de:["Discogs hat geantwortet","Zurück zu Tuneaway"],it:["Discogs ha risposto","Torna su Tuneaway"],ja:["Discogsから応答がありました","Tuneawayに戻る"]}[(navigator.language||"fr").slice(0,2)];
+if(W){document.getElementById("t").textContent=W[0];document.getElementById("a").textContent=W[1];}
+</script></body></html>
