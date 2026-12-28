@@ -23,14 +23,14 @@
 .plus-pic .ttth{background:none;box-shadow:none;min-width:0;padding:0}.plus-pic .ttth>span,.plus-pic .plusb{display:none}
 .plus-pic .rega{width:88px}.plus-pic .mu-frame{width:88px}
 .plus-gains{background:var(--card)}
-.plus-gains>div{display:grid;grid-template-columns:1fr 62px 84px;align-items:center;min-height:42px;padding:6px 14px;border-top:1px solid var(--line)}
+.plus-gains>div{display:grid;grid-template-columns:1fr 62px 84px;align-items:center;min-height:36px;padding:5px 14px;border-top:1px solid var(--line)}
 .plus-gains>div:first-child{border-top:0}
 .plus-gains span,.plus-gains b{font-size:var(--fs-md);line-height:1.25}
 .plus-gains span:nth-child(2),.plus-gains b{text-align:right;font-variant-numeric:tabular-nums}
 .plus-gains b{color:var(--copt);font-weight:750}
 .plus-gh span,.plus-gh b{font:600 var(--fs-xs)/1 var(--mono)!important;letter-spacing:.06em;text-transform:uppercase}
-.plus-plans{display:flex;flex-direction:column;gap:6px;margin-top:18px}
-.plus-plan{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--card);text-align:left;touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out)}
+.plus-plans{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.plus-plan{display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 14px;background:var(--card);text-align:left;touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out)}
 .plus-plan:active{transform:scale(.985)}
 .plus-plan>span{flex:1;min-width:0}.plus-plan b{display:block;font:750 var(--fs-lg)/1.15 var(--disp);letter-spacing:-.02em}
 .plus-plan i{display:block;margin-top:3px;font-style:normal;font-size:var(--fs-sm);line-height:1.3}
@@ -39,7 +39,7 @@
 .plus-extra{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:var(--fs-md);line-height:1.35}
 .plus-extra[hidden]{display:none}
 .plus-extra span{padding-left:14px;border-left:3px solid var(--cop)}
-.plus-small{margin-top:14px;margin-bottom:0;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft)}
+.plus-small{margin-top:12px;margin-bottom:0;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft)}
 .plus-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
 .plus-links .lnk{min-height:44px;padding:0}
 .plus-foot{flex:none;padding:10px 20px calc(var(--sb) + 14px)}

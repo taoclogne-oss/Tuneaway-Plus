@@ -416,7 +416,7 @@ function drawSet(b: HTMLElement) {
   b.append(dg, out);
   b.appendChild(sec("", T("Sources & mentions")));
   const M: [string, string][] = [
-    [tk("Écoute"), tk("Extraits et pochettes : Apple Music (iTunes Search API). Chaque disque renvoie vers sa page Apple Music.")],
+    [tk("Écoute"), tk("Extraits et pochettes : Apple Music (iTunes Search API). Provided courtesy of iTunes. Chaque disque renvoie vers sa page Apple Music.")],
     [tk("Crédits, labels, pressages"), tk("MusicBrainz (données CC0), 1 requête par seconde maximum.")],
     [tk("Histoires des disques et des genres"), tk("Wikipédia, texte sous licence CC BY-SA 4.0, avec lien vers l'article.")],
     [tk("Genres et artistes de l'Atlas mondial"), tk("Wikidata (CC0), artistes vérifiés un par un.")],

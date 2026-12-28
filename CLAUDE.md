@@ -4,7 +4,7 @@ Copie de `phono` (branche sources, b2e0651), dépôt **taoclogne-oss/Tuneaway-Pl
 - Offre : `src/features/plus/` (rules.ts = listes choisies par Tao ; plus.ts = droit gardé sous `ph17auth:plus` ; till.ts = caisse d'essai / Apple ; ui-plus.ts = page, étiquettes, `gate()`). Aucun vrai paiement tant que `APPLE_READY` est faux.
 - Jamais limités : Shop, prix, scanner, import, écoute, Atlas, Bac, Défi, Avion, Communauté, compte (règles Discogs, Apple, YouTube ; testé dans tests/plus.test.ts).
 - Site d'essai : mémoire à part (`tp:`, src/app/isolate.js). Publier : `bash tools/publier.sh`. Tests en parallèle : `bash tools/tests.sh`.
-- Appli iPhone (Capacitor 9) : `APPLI=1 npx vite build` → dist-app ; `src/app/native*.ts`, `src/app/pont.ts` + `public/pont/` (YouTube et Cloudflare exigent une adresse https). Fabriquée et essayée par .github/workflows/iphone.yml ; résultats sur la branche `essais`.
+- Appli iPhone (Capacitor 9) : `APPLI=1 npx vite build` → dist-app ; `src/app/native*.ts`, `src/app/pont.ts` + `public/pont/` (YouTube et Cloudflare exigent une adresse https). Fabriquée et essayée par .github/workflows/iphone.yml ; résultats et photos sur la branche `essais` (YouTube y refuse les machines de GitHub : « confirm you're not a bot », ce n'est pas l'emballage). Vendeur et conditions de vente : src/features/legal/seller.ts.
 - Robots : les lancer sur `dist-app` (sans mémoire à part) ; parcours `plus-*` = sans rien payer.
 - Reprendre une nouveauté de phono : `git -C ../phono diff A B | git apply -3`.
 

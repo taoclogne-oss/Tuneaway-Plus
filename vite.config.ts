@@ -54,7 +54,7 @@ export default defineConfig({
   build: {target: "es2020", outDir: APPLI ? "dist-app" : "dist", emptyOutDir: true, assetsInlineLimit: 0,
     /* le catalogue (artistes, liens, pays) à part : il change rarement, donc une mise à jour de l'app ne le retélécharge pas (moitié du poids) */
     rolldownOptions: {output: {codeSplitting: {groups: [{name: "artistes", test: /src[\\/]data[\\/]mondial-(artistes|liens|popularite)/}, {name: "catalogue", test: /src[\\/]data[\\/](mondial-|countries)|node_modules[\\/]d3-/}]}}}},
-  plugins: APPLI ? [plus()] : [serviceWorker(), plus()],
+  plugins: APPLI && !process.env.AVEC_SW ? [plus()] : [serviceWorker(), plus()],
   test: {
     alias: [{find: /^.*\/data\/artistes$/, replacement: fileURLToPath(new URL("./tests/fixtures/artistes-sync.ts", import.meta.url))}],
     environment: "happy-dom",
