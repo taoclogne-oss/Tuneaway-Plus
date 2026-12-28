@@ -9,7 +9,7 @@
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .avatar.big{width:160px;height:160px;font-size:var(--fs-num)}
 .pwho{flex:1;min-width:0;display:flex;flex-direction:column}
-.pwho b{font:800 var(--fs-xl)/1 var(--disp);letter-spacing:var(--track-tight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwho b{font:800 var(--fs-xl)/1 var(--disp);letter-spacing:var(--track-tight);padding-bottom:.18em;margin-bottom:-.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pstatus{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbio{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft)}
 .pgrade{display:flex;align-items:center;flex-wrap:wrap;gap:10px}

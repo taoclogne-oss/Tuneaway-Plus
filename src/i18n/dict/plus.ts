@@ -35,6 +35,8 @@ export const PLUS: Dict = {
   "Aucun achat trouvé": ["No purchase found", "No se ha encontrado ninguna compra", "Kein Kauf gefunden", "Nessun acquisto trovato", "購入が見つかりません"],
   "Les prix n'arrivent pas : vérifie ta connexion.": ["Prices won't load: check your connection.", "Los precios no se cargan: comprueba tu conexión.", "Die Preise laden nicht: Prüfe deine Verbindung.", "I prezzi non si caricano: controlla la connessione.", "価格を読み込めません。接続を確認してください。"],
   "Tout le Musée, toutes les platines, tous les disques": ["The whole Museum, every turntable, every record", "Todo el Museo, todos los tocadiscos, todos los discos", "Das ganze Museum, alle Plattenspieler, alle Platten", "Tutto il Museo, tutti i giradischi, tutti i dischi", "ミュージアム全館、全プレーヤー、全レコード"],
+  "Couleurs de l'appli": ["App colours", "Colores de la app", "App-Farben", "Colori dell'app", "アプリの色"],
+  "Essai : jusqu'à la fermeture": ["Trial: until you close the app", "Prueba: hasta que cierres la app", "Test: bis du die App schließt", "Prova: finché non chiudi l'app", "お試し：アプリを閉じるまで"],
   "Fondateur, à vie": ["Founder, for life", "Fundador, para siempre", "Gründer, für immer", "Fondatore, per sempre", "創設メンバー（永久）"],
   "Jusqu'au {0}": ["Until {0}", "Hasta el {0}", "Bis {0}", "Fino al {0}", "{0}まで"],
   "Merci": ["Thank you", "Gracias", "Danke", "Grazie", "ありがとう"],

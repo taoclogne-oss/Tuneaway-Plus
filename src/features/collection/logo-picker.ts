@@ -4,7 +4,7 @@ import {el, btn, openSheet, toast} from "../../core/dom";
 import {currentLogo, logoImg, logoLink, setLogo} from "../../core/logo";
 import {LOGO_ART, type LogoStyle} from "../../design/logo-art";
 import {t as T, tk, nb} from "../../i18n/i18n";
-import {gate, tag} from "../plus/ui-plus";
+import {gate, onPlus, tag} from "../plus/ui-plus";
 
 const STYLES: [LogoStyle, string][] = [["uni", tk("Uni")], ["nuance", tk("Nuancé")], ["degrade", tk("Dégradé")], ["lumiere", tk("Lumière")]];
 tk("Orange"); tk("Noir"); tk("Blanc"); tk("Rouge"); tk("Rose"); tk("Jaune"); tk("Vert"); tk("Turquoise"); tk("Bleu ciel"); tk("Bleu"); tk("Bleu nuit"); tk("Violet"); tk("Bordeaux"); tk("Marron"); tk("Gris");   // noms de logo-art.ts
@@ -27,6 +27,7 @@ export function logoPicker(o: {preview?: boolean} = {}): HTMLElement {
     if (group >= 0) rows.querySelectorAll(".lgrow")[group]?.querySelector<HTMLElement>(".on")?.focus({preventScroll: true});   // clavier : on garde sa place
   };
   box.appendChild(rows); draw();
+  const off = onPlus(() => { if (box.isConnected) draw(); else off(); });
   return box;
 }
 

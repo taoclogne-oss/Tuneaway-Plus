@@ -15,6 +15,7 @@ import {gate, onPlus, tag} from "../plus/ui-plus";
 let changed: (m: DeckModel) => void = () => { /* l'écran Platine s'abonne */ };
 /** l'écran Platine redessine la sienne quand on en choisit une autre */
 export const onModel = (fn: (m: DeckModel) => void) => { changed = fn; };
+onPlus(() => changed(ttModel(SET)));     // Plus pris ou fini : la platine affichée suit
 
 /** les platines au choix, puis Matériau et Couleur de celle choisie, redessinés sur place ; preview = la platine au-dessus */
 export function finishPicker(opts: {preview?: boolean; toast?: boolean} = {}): HTMLElement {
@@ -61,7 +62,7 @@ export function finishPicker(opts: {preview?: boolean; toast?: boolean} = {}): H
     if (focused) rows.querySelector<HTMLElement>(`[data-k="${focused}"]`)?.focus();   // clavier : on garde sa place
   }
   draw();
-  const off = onPlus(() => { if (!box.isConnected) { off(); return; } mark(); draw(); });
+  const off = onPlus(() => { if (!box.isConnected) { off(); return; } if (opts.preview) prev.replaceChildren(shot(ttModel(SET))); mark(); draw(); });
   return box;
 }
 

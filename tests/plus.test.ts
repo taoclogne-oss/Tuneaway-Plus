@@ -1,6 +1,6 @@
 import {describe, it, expect, beforeEach, vi} from "vitest";
 import {readFileSync} from "node:fs";
-import {FREE_BRIEFS, FREE_CRATES, FREE_DECKS, FREE_LOGO_COLORS, FREE_LOGO_STYLES, FREE_MATS, FREE_TOURS, FREE_VINYLS, active, allowed, cleanRight, isFree, type Right, type Want} from "../src/features/plus/rules";
+import {FREE_ACCENTS, FREE_BRIEFS, FREE_CRATES, FREE_DECKS, FREE_LOGO_COLORS, FREE_LOGO_STYLES, FREE_MATS, FREE_TOURS, FREE_VINYLS, active, allowed, cleanRight, isFree, type Right, type Want} from "../src/features/plus/rules";
 import {CARDS} from "../src/data/musee";
 import {BRIEFS} from "../src/data/musee/courts/liste";
 import {LOGO_DEFAULT, LOGO_IDS} from "../src/design/logo-art";
@@ -20,11 +20,11 @@ const page = () => document.querySelector<HTMLElement>(".plusp");
 const settle = () => new Promise(r => setTimeout(r, 0));
 
 describe("Tuneaway+ : la liste choisie par Tao", () => {
-  it("5 parcours, 30 histoires, 3 platines, 3 matières, 3 disques, 6 logos, 5 playlists ; tout existe vraiment", () => {
+  it("5 parcours, 30 histoires, 2 platines (Audiophile, Classique), 3 matières, 3 disques, 6 logos, l'orange seul, 5 playlists ; tout existe vraiment", () => {
     expect(FREE_TOURS).toHaveLength(5); expect(new Set(FREE_BRIEFS).size).toBe(30); expect(FREE_CRATES).toBe(5);
     FREE_TOURS.forEach(id => expect(CARDS.map(c => c.id)).toContain(id));
     FREE_BRIEFS.forEach(id => expect(BRIEFS.map(b => b.id)).toContain(id));
-    FREE_DECKS.forEach(id => expect(TT_MODELS.map(m => m[0] as string)).toContain(id)); expect(FREE_DECKS).toHaveLength(3);
+    FREE_DECKS.forEach(id => expect(TT_MODELS.map(m => m[0] as string)).toContain(id)); expect(FREE_DECKS).toEqual(["ref", "dj"]); expect(FREE_ACCENTS).toEqual(["orange"]);
     FREE_MATS.forEach(id => expect(TT_MATS.map(m => m[0] as string)).toContain(id)); expect(FREE_MATS).toHaveLength(3);
     FREE_VINYLS.forEach(id => expect(FINISHES.map(f => f[0] as string)).toContain(id)); expect(FREE_VINYLS).toHaveLength(3);
     const logos = LOGO_IDS.filter(id => isFree({t: "logo", id})); expect(logos).toHaveLength(FREE_LOGO_COLORS.length * FREE_LOGO_STYLES.length); expect(logos).toContain(LOGO_DEFAULT);
@@ -32,9 +32,9 @@ describe("Tuneaway+ : la liste choisie par Tao", () => {
   it("ce qui est là d'origine est gratuit : platine, matière, disque, logo", () => {
     expect(isFree({t: "deck", id: TT_MODELS[0][0]})).toBe(true); expect(isFree({t: "mat", id: "alu"})).toBe(true); expect(isFree({t: "vinyl", id: VINYL_DEFAULT.finish})).toBe(true); expect(isFree({t: "logo", id: LOGO_DEFAULT})).toBe(true);
   });
-  it("musée : premier chapitre ouvert partout, chapitre déjà lu aussi ; une 6e playlist demande Plus", () => {
-    expect(isFree({t: "tour", id: "metal", ch: 0})).toBe(true); expect(isFree({t: "tour", id: "metal", ch: 1})).toBe(false); expect(isFree({t: "tour", id: "metal", ch: 1, read: true})).toBe(true); expect(isFree({t: "tour", id: "rock", ch: 7})).toBe(true);
-    expect(isFree({t: "walk", id: "metal"})).toBe(false); expect(isFree({t: "crate", n: 4})).toBe(true); expect(isFree({t: "crate", n: 5})).toBe(false);
+  it("musée : un parcours réservé est fermé en entier ; une 6e playlist demande Plus", () => {
+    expect(isFree({t: "tour", id: "metal"})).toBe(false); expect(isFree({t: "tour", id: "rock"})).toBe(true); expect(isFree({t: "brief", id: "trapmusic"})).toBe(true); expect(isFree({t: "accent", id: "bleu"})).toBe(false);
+    expect(isFree({t: "crate", n: 4})).toBe(true); expect(isFree({t: "crate", n: 5})).toBe(false);
   });
   it("le droit : fondateur à vie, abonnement jusqu'à sa date, douteux = rien ; le disque des Fondateurs n'est qu'à eux", () => {
     const f: Right = {kind: "fondateur", at: 1}, a: Right = {kind: "an", at: NOW, end: NOW + 365 * DAY}, sun: Want = {t: "vinyl", id: "sun"};
@@ -55,17 +55,30 @@ describe("Tuneaway+ : le droit gardé sur l'appareil", () => {
   it("jamais dans la sauvegarde exportée ni dans la copie du compte", async () => {
     const {st} = await fresh({kind: "fondateur", at: 1}); expect(JSON.stringify(st.exportData())).not.toContain("fondateur");
   });
-  it("fin de Plus : les apparences réservées reviennent à celles d'origine, playlists et lectures restent", async () => {
+  it("fin de Plus : les apparences réservées ne se montrent plus, rien n'est effacé, et elles reviennent avec Plus", async () => {
     const {plus, st} = await fresh({kind: "an", at: Date.now(), end: Date.now() + DAY}), vy = await import("../src/features/platine/vinyl-style"), mo = await import("../src/features/platine/models");
-    st.SET.ttModel = "retro"; mo.keepLook(st.SET, "ref", {color: "noyer", mat: "bois"}); st.SET.logo = "violet-lumiere"; vy.saveVinyl(vy.withFinish(vy.VINYL_DEFAULT, "marble")); for (let i = 0; i < 8; i++) st.newCrate("P" + i);
+    st.SET.ttModel = "retro"; mo.keepLook(st.SET, "ref", {color: "noyer", mat: "bois"}); st.SET.logo = "violet-lumiere"; st.SET.accent = "bleu"; const lo = await import("../src/core/logo"), ac = await import("../src/app/accent"); vy.saveVinyl(vy.withFinish(vy.VINYL_DEFAULT, "marble")); for (let i = 0; i < 8; i++) st.newCrate("P" + i);
     plus.setRight(null);
-    expect(mo.ttModel(st.SET)).toBe("ref"); expect(mo.lookFor(st.SET).mat).toBe("mat"); expect(st.SET.logo).toBe(LOGO_DEFAULT); expect(vy.loadVinyl().finish).toBe("classic"); expect(st.crates()).toHaveLength(8); expect(plus.canCrate()).toBe(false);
+    expect(mo.ttModel(st.SET)).toBe("ref"); expect(mo.lookFor(st.SET).mat).toBe("mat"); expect(lo.currentLogo()).toBe(LOGO_DEFAULT); expect(lo.currentLogo("?logo=violet-lumiere")).toBe(LOGO_DEFAULT); expect(ac.currentAccent()).toBe("orange"); expect(document.documentElement.style.getPropertyValue("--cop")).toBe(""); expect(vy.loadVinyl().finish).toBe("classic"); expect(vy.storedVinyl().finish).toBe("marble"); expect(document.documentElement.dataset.vy).toBeUndefined(); expect(st.crates()).toHaveLength(8); expect(plus.canCrate()).toBe(false);
+    plus.setRight({kind: "an", at: Date.now(), end: Date.now() + DAY}); expect(mo.ttModel(st.SET)).toBe("retro"); expect(lo.currentLogo()).toBe("violet-lumiere"); expect(ac.currentAccent()).toBe("bleu"); expect(document.documentElement.style.getPropertyValue("--cop")).not.toBe("");
   });
   it("abonnement fini pendant que l'appli était fermée : retour au gratuit à l'ouverture", async () => {
-    const {plus, st} = await fresh({kind: "mois", at: 1, end: 2}); st.SET.ttModel = "mix"; plus.checkEnd(); expect(st.SET.ttModel).toBeUndefined(); expect(plus.right()).toBeNull(); expect(localStorage.getItem("ph17auth:plus")).toBeNull();
+    const {plus, st} = await fresh({kind: "mois", at: 1, end: 2}); st.SET.ttModel = "mix"; plus.checkEnd(); expect((await import("../src/features/platine/models")).ttModel(st.SET)).toBe("ref"); expect(plus.right()).toBeNull(); expect(localStorage.getItem("ph17auth:plus")).toBeNull();
   });
-  it("sans Plus, jamais rien de changé à l'ouverture", async () => {
-    const {plus, st} = await fresh(); st.SET.ttModel = "mix"; plus.checkEnd(); expect(st.SET.ttModel).toBe("mix");
+  it("sauvegarde importée ou compte avec une apparence réservée : rangée, mais pas montrée sans Plus", async () => {
+    const {plus, st} = await fresh(); st.SET.ttModel = "mix"; plus.checkEnd(); expect(st.SET.ttModel).toBe("mix"); expect((await import("../src/features/platine/models")).ttModel(st.SET)).toBe("ref");
+  });
+  it("l'achat pour de faux de la version d'essai ne dure que jusqu'à la fermeture", async () => {
+    const {plus} = await fresh({kind: "fondateur", at: 1, test: true}); expect(plus.isPlus()).toBe(true); plus.checkEnd(); expect(plus.isPlus()).toBe(false);
+  });
+  it("une étiquette « Plus » ne reste jamais sur quelque chose d'ouvert : elle part et revient avec le droit", async () => {
+    const {plus, ui} = await fresh(), b = ui.tag({t: "logo", id: "bleu-uni"}, document.createElement("button")); document.body.append(b);
+    expect(b.textContent).toBe("Plus"); plus.setRight({kind: "an", at: Date.now(), end: Date.now() + DAY}); expect(b.textContent).toBe(""); plus.setRight(null); expect(b.textContent).toBe("Plus");
+  });
+  it("couleur de l'appli : tout sauf l'orange ouvre la page et ne change rien", async () => {
+    const {st} = await fresh(), {accentPicker} = await import("../src/app/accent"), box = accentPicker(); document.body.append(box); const B = [...box.querySelectorAll<HTMLButtonElement>(".ttth")];
+    expect(B.filter(x => !x.querySelector(".plusb")).map(x => x.dataset.k)).toEqual(["orange"]);
+    B.find(x => x.dataset.k === "bleu")!.click(); expect(page()).not.toBeNull(); expect(st.SET.accent).toBeUndefined(); page()!.querySelector<HTMLButtonElement>(".plus-x")!.click();
   });
 });
 
@@ -85,7 +98,7 @@ describe("Tuneaway+ : la page", () => {
   it("le tableau dit vrai : les nombres viennent des données", async () => {
     const {ui} = await fresh(); ui.openPlus(); await settle();
     const rows = [...page()!.querySelectorAll(".plus-gains > div")].slice(1).map(r => [...r.children].map(c => c.textContent));
-    expect(rows).toEqual([["Grands parcours du Musée", "5", String(CARDS.length)], ["Histoires courtes", "30", String(BRIEFS.length)], ["Platines", "3", "5"], ["Matériaux", "3", "5"], ["Styles de disque", "3", "9"], ["Logos", "6", "60"], ["Playlists", "5", "Sans limite"]]); page()!.querySelector<HTMLButtonElement>(".plus-x")!.click(); expect(page()).toBeNull();
+    expect(rows).toEqual([["Grands parcours du Musée", "5", String(CARDS.length)], ["Histoires courtes", "30", String(BRIEFS.length)], ["Platines", "2", "5"], ["Matériaux", "3", "5"], ["Styles de disque", "3", "9"], ["Logos", "6", "60"], ["Couleurs de l'appli", "1", "14"], ["Playlists", "5", "Sans limite"]]); page()!.querySelector<HTMLButtonElement>(".plus-x")!.click(); expect(page()).toBeNull();
   });
   it("Échap ferme la page sans fermer ce qu'il y a dessous ; l'écran derrière est hors d'atteinte puis revient", async () => {
     const {ui} = await fresh(), below = vi.fn(); document.addEventListener("keydown", below); ui.openPlus();

@@ -2,13 +2,14 @@
    Dans l'app, il change tout de suite. Sur l'écran d'accueil, le téléphone prend l'icône au moment de l'installation : les liens de la page suivent le choix.
    Sur iPhone, l'app installée a sa propre mémoire : elle connaît sa couleur par « ?logo= » (start_url de sa fiche, public/logos/). */
 import {SET, saveSet, lookKey} from "./store";
+import {permitted} from "./guard";
 import {LOGO_DEFAULT, LOGO_IDS, logoSvg} from "../design/logo-art";
 import {NATIVE, SITE} from "../app/native";
 
 const known = (s: unknown): s is string => typeof s === "string" && LOGO_IDS.includes(s);
 export function currentLogo(search = typeof location === "undefined" ? "" : location.search): string {
-  const own = SET[lookKey("logo")]; if (known(own)) return own;
-  const q = new URLSearchParams(search).get("logo"); return known(q) ? q : LOGO_DEFAULT;
+  const own = SET[lookKey("logo")]; if (known(own) && permitted("logo", own)) return own;
+  const q = new URLSearchParams(search).get("logo"); return known(q) && permitted("logo", q) ? q : LOGO_DEFAULT;
 }
 export const logoUrl = (id: string) => "data:image/svg+xml," + encodeURIComponent(logoSvg(id, {round: true}));
 /** le logo de l'app, à la taille voulue ; il suit les changements de couleur */
@@ -32,7 +33,7 @@ export function applyLogo(doc: Document = document) {
 /** lien « ?logo=… » ouvert dans le navigateur : la couleur demandée devient le choix, puis l'adresse redevient normale (dans l'app installée, l'adresse reste) */
 export function adoptLogo(installed: boolean) {
   const u = new URL(location.href), q = u.searchParams.get("logo"); if (installed || q === null) return;
-  if (known(q)) { SET[lookKey("logo")] = q; saveSet(); }
+  if (known(q) && permitted("logo", q)) { SET[lookKey("logo")] = q; saveSet(); }
   u.searchParams.delete("logo"); try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) { /* */ }
 }
 export const logoLink = () => (NATIVE ? SITE : location.origin + location.pathname.replace(/index\.html$/, "")) + "?logo=" + currentLogo();

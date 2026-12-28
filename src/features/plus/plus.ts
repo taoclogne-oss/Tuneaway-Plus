@@ -4,11 +4,10 @@
      (sinon il suffirait d'envoyer son fichier à un ami).
    · Dans l'appli iPhone, Apple dit à chaque ouverture ce qui est payé (till.ts) : cette copie ne sert qu'hors ligne.
    ===================================================================== */
-import {SET, crates, saveSet} from "../../core/store";
-import {LOGO_DEFAULT} from "../../design/logo-art";
+import {crates} from "../../core/store";
+import {setGuard} from "../../core/guard";
 import {applyLogo} from "../../core/logo";
-import {VINYL_DEFAULT, applyVinyl, loadVinyl, saveVinyl} from "../platine/vinyl-style";
-import {keepLook, lookFor, ttModel} from "../platine/models";
+import {applyVinyl} from "../platine/vinyl-style";
 import {active, allowed, cleanRight, type Right, type Want} from "./rules";
 
 export const KEY = "ph17auth:plus";
@@ -22,21 +21,15 @@ export const right = () => mine;
 export const isPlus = () => active(mine);
 export const isFounder = () => isPlus() && mine!.kind === "fondateur";
 export const can = (w: Want) => allowed(w, mine);
+setGuard((t, id) => can({t, id}));     // ce qui est réservé ne se porte pas sans le droit (core/guard.ts)
 export const canCrate = () => can({t: "crate", n: crates().length});
 
 export function setRight(r: Right | null) {
-  const was = isPlus(), had = !!mine; mine = r ? cleanRight(r) : null;
+  mine = r ? cleanRight(r) : null;
   try { if (mine) localStorage.setItem(KEY, JSON.stringify(mine)); else localStorage.removeItem(KEY); } catch (e) { /* mémoire pleine : le droit vaut jusqu'à la fermeture */ }
-  if ((was || had) && !isPlus()) backToFree();
+  applyLogo(); applyVinyl();
   subs.forEach(f => { try { f(); } catch (e) { /* */ } });
 }
-/** fin de Plus : les apparences réservées reviennent à celles d'origine. Rien n'est effacé : playlists, lectures et collection restent. */
-export function backToFree() {
-  if (!can({t: "deck", id: ttModel(SET)})) delete SET.ttModel;
-  const l = lookFor(SET); if (!can({t: "mat", id: l.mat})) keepLook(SET, ttModel(SET), {color: l.color === "noyer" ? "noir" : l.color, mat: "mat"});
-  for (const k of ["logo", "logoNext"]) if (typeof SET[k] === "string" && !can({t: "logo", id: SET[k] as string})) SET[k] = LOGO_DEFAULT;
-  saveSet(); applyLogo();
-  if (!can({t: "vinyl", id: loadVinyl().finish})) { saveVinyl({...VINYL_DEFAULT}); applyVinyl(); }
-}
-/** à l'ouverture : un abonnement arrivé à sa fin pendant que l'appli était fermée */
-export function checkEnd() { if (mine && !isPlus()) setRight(null); }
+/* Fin de Plus : rien n'est effacé. Playlists et collection restent ; les apparences réservées ne s'affichent plus, et reviennent si la personne reprend Plus. */
+/** à l'ouverture : un abonnement arrivé à sa fin pendant que l'appli était fermée ; l'achat pour de faux de la version d'essai, lui, ne dure que jusqu'à la fermeture (sinon on teste débloqué sans le savoir) */
+export function checkEnd() { if (mine && (mine.test || !isPlus())) setRight(null); }

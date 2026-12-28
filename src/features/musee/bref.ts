@@ -10,7 +10,7 @@ import {ambianceUi} from "./ambiance-ui";
 import {scene} from "./ambiance";
 import {listenAll} from "./ecoute";
 import {P, toggle as deckToggle} from "../platine/player";
-import {markBrief, museeMem, roomMem} from "./musee";
+import {markBrief} from "./musee";
 import {tag} from "../plus/ui-plus";
 
 const BOOKS: Record<Zone, () => Promise<{TEXTS: Record<string, BriefText>}>> = {A: () => import("../../data/musee/courts/a"), E: () => import("../../data/musee/courts/e"), F: () => import("../../data/musee/courts/f"), S: () => import("../../data/musee/courts/s")};
@@ -41,7 +41,7 @@ export function briefPage(b: Brief, {text: tx, music}: {text: BriefText; music?:
   const src = el("p", "mu-src mu-bsrc", T("Source : ")); src.appendChild(link("", T("Wikipédia"), "https://en.wikipedia.org/wiki/" + encodeURIComponent(tx.wiki.replace(/ /g, "_")).replace(/'/g, "%27"))); page.appendChild(src);
   const end = el("section", "mu-next");
   if (sceneById(b.id)) { const c = btn("mu-act mu-crate", null, o.bac), ic = el("span", "mu-ic"); ic.innerHTML = ICON.crate; c.append(ic, el("b", "", T("Ouvrir le bac {0}", {0: briefName(b)}))); end.appendChild(c); }
-  if (o.next) { const n = o.next, g = btn("mu-go", null, () => n.go(g)), t = el("span"), a = el("span", "mu-ic"), h = el("b", "", nb(n.b.title)); h.lang = "fr"; t.append(el("i", "", briefName(n.b)), h); a.innerHTML = ICON.right; g.append(t); tag({t: "brief", id: n.b.id, read: !!roomMem(museeMem(), n.b.id).chap?.length}, g); g.append(a); end.appendChild(g); }
+  if (o.next) { const n = o.next, g = btn("mu-go", null, () => n.go(g)), t = el("span"), a = el("span", "mu-ic"), h = el("b", "", nb(n.b.title)); h.lang = "fr"; t.append(el("i", "", briefName(n.b)), h); a.innerHTML = ICON.right; g.append(t); tag({t: "brief", id: n.b.id}, g); g.append(a); end.appendChild(g); }
   /* lue = « Ce qu'il faut retenir » est passé à l'écran */
   const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io!.disconnect(); markBrief(b.id); } }, {root: o.root, threshold: .5}); io?.observe(keep);
   return {nodes: [page, end], small: amb.small, end: () => { io?.disconnect(); amb.off(); }};

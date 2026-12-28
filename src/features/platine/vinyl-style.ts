@@ -7,6 +7,7 @@
      changer de couleur est instantané.
    ===================================================================== */
 import {ld, sv} from "../../core/store";
+import {permitted} from "../../core/guard";
 import {tk} from "../../i18n/i18n";
 
 const POCKETS = [[-.55, .2, .24], [-.36, .46, .25], [.08, .68, .2], [.38, .6, .2], [.6, .36, .14], [-.52, -.38, .2], [.05, -.6, .11], [.6, -.18, .1], [.45, -.5, .05], [-.2, -.72, .05]];
@@ -97,7 +98,10 @@ export function withFinish(s: VinylStyle, f: Finish): VinylStyle {
 }
 export const withPreset = (s: VinylStyle, p: Preset): VinylStyle => cleanVinyl({...s, opacity: s.finish === "crystal" ? s.opacity : 1, ...p.s});
 
-export const loadVinyl = () => cleanVinyl(ld<unknown>(VINYL_KEY, null));
+/** le choix rangé (compte, sauvegarde) */
+export const storedVinyl = () => cleanVinyl(ld<unknown>(VINYL_KEY, null));
+/** le disque porté : celui d'origine si le choix rangé est réservé à Plus */
+export const loadVinyl = (): VinylStyle => { const s = storedVinyl(); return permitted("vinyl", s.finish) ? s : {...VINYL_DEFAULT}; };
 export function saveVinyl(s: VinylStyle) { sv(VINYL_KEY, cleanVinyl(s)); listeners.forEach(fn => { try { fn(s); } catch (e) { /* */ } }); }
 const listeners = new Set<(s: VinylStyle) => void>();
 /** prévenu à chaque changement (synchronisation du compte, plus tard) */

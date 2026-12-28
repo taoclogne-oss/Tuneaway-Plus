@@ -5,6 +5,8 @@
    les morceaux entiers (YouTube). Donc ni l'Atlas, ni le Bac, ni le Défi, ni l'Avion, ni la Découverte ne passent par ici.
    Tout ce qui sera ajouté plus tard (platine, matière, genre du musée) est dans Plus tant qu'on ne l'écrit pas ici.
    ===================================================================== */
+import type {Worn} from "../../core/guard";
+
 export const FREE_TOURS: readonly string[] = ["rock", "hiphop", "jazz", "reggae", "electro"];
 export const FREE_BRIEFS: readonly string[] = [
   "trapmusic", "thrash", "ska", "bachata", "rockabilly", "mariachi", "emo", "dancehall", "bebop", "merengue",
@@ -12,12 +14,14 @@ export const FREE_BRIEFS: readonly string[] = [
   "kizomba", "kuduro", "coupedecale", "morna", "mbalax",
   "qawwali", "bhangra", "cantopop", "enka", "trot", "gamelan"
 ];
-export const FREE_DECKS: readonly string[] = ["ref", "dj", "auto"];
+export const FREE_DECKS: readonly string[] = ["ref", "dj"];
 /** l'aluminium est gratuit : c'est la matière d'origine de l'Audiophile, la platine par défaut */
 export const FREE_MATS: readonly string[] = ["mat", "laque", "alu"];
 export const FREE_VINYLS: readonly string[] = ["classic", "opaque", "split"];
 export const FREE_LOGO_COLORS: readonly string[] = ["orange", "noir", "blanc"];
 export const FREE_LOGO_STYLES: readonly string[] = ["uni", "nuance"];
+/** couleur de l'appli : l'orange, et lui seul (choix de Tao, 28/12) */
+export const FREE_ACCENTS: readonly string[] = ["orange"];
 export const FREE_CRATES = 5;
 /** le disque réservé aux Fondateurs */
 export const FOUNDER_VINYL = "sun";
@@ -35,13 +39,13 @@ export function cleanRight(x: unknown): Right | null {
 export const active = (r: Right | null, now = Date.now()) => !!r && (r.kind === "fondateur" || (r.end || 0) > now);
 
 /** ce qu'on veut utiliser */
-export type Want = {t: "tour"; id: string; ch: number; read?: boolean} | {t: "walk"; id: string} | {t: "brief"; id: string; read?: boolean} | {t: "deck" | "mat" | "vinyl" | "logo"; id: string} | {t: "crate"; n: number};
-/** gratuit ? Le premier chapitre de chaque parcours est ouvert à tous ; ce qui est déjà lu le reste. */
+export type Want = {t: "tour" | "brief" | Worn; id: string} | {t: "crate"; n: number};
+/** gratuit ? Ce qui porte l'étiquette « Plus » est fermé en entier : pas de premier chapitre offert, et ce qui a été lu avec Plus se referme avec lui (Tao, 28/12). */
 export function isFree(w: Want): boolean {
   switch (w.t) {
-    case "tour": return FREE_TOURS.includes(w.id) || w.ch === 0 || !!w.read;
-    case "walk": return FREE_TOURS.includes(w.id);
-    case "brief": return FREE_BRIEFS.includes(w.id) || !!w.read;
+    case "tour": return FREE_TOURS.includes(w.id);
+    case "brief": return FREE_BRIEFS.includes(w.id);
+    case "accent": return FREE_ACCENTS.includes(w.id);
     case "deck": return FREE_DECKS.includes(w.id);
     case "mat": return FREE_MATS.includes(w.id);
     case "vinyl": return FREE_VINYLS.includes(w.id);

@@ -4,7 +4,6 @@
 .ttth>.plusb{position:absolute;right:0;top:0;padding:2px 4px;font-size:9px}
 .mu-card .mu-frame>.plusb{position:absolute;right:-4px;top:-4px;z-index:2}
 .vyp-fin button>.plusb,.mu-toc button>.plusb,.mu-row>.plusb,.mu-go>.plusb{margin-left:6px}
-.mu-wdoor{position:relative}.mu-wdoor>.plusb{position:absolute;right:12px;top:12px}
 .pwho .plusb,.pp-id .plusb{align-self:flex-start;margin-top:4px}
 
 .plusp{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;background:var(--bg);animation:plin .28s var(--ease-out)}

@@ -4,7 +4,7 @@ import {LOGO_ART, LOGO_IDS, LOGO_DEFAULT, logoSvg} from "../src/design/logo-art"
 
 const HEAD = '<link rel="manifest" href="./manifest.webmanifest?v=11"><link rel="apple-touch-icon" href="./apple-touch-icon.png?v=11"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=11"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=11">';
 const href = (s: string) => document.querySelector(s)!.getAttribute("href");
-const fresh = async (set?: object) => { vi.resetModules(); localStorage.clear(); if (set) localStorage.setItem("ph17:set", JSON.stringify(set)); document.head.innerHTML = HEAD; document.body.innerHTML = ""; return import("../src/core/logo"); };
+const fresh = async (set?: object) => { vi.resetModules(); localStorage.clear(); localStorage.setItem("ph17auth:plus", '{"kind":"fondateur","at":1}'); /* avec Plus : toutes les couleurs */ if (set) localStorage.setItem("ph17:set", JSON.stringify(set)); document.head.innerHTML = HEAD; document.body.innerHTML = ""; return import("../src/core/logo"); };
 
 describe("logo", () => {
   beforeEach(() => localStorage.clear());

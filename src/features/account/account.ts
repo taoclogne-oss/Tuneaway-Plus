@@ -15,7 +15,7 @@ import {putRaw, KEY_PREFIX, ONB, saveOnb, onWrite, exportData} from "../../core/
 import {mergeData, baseOf, differs, type Base, type Data} from "./merge";
 import {toast} from "../../core/dom";
 import {t as T, getLang, setLang, onLang, isLang} from "../../i18n/i18n";
-import {loadVinyl, saveVinyl, applyVinyl, cleanVinyl, type VinylStyle} from "../platine/vinyl-style";
+import {storedVinyl, saveVinyl, applyVinyl, cleanVinyl, type VinylStyle} from "../platine/vinyl-style";
 import {platform, isStandalone} from "../onboarding/install";
 
 const P = KEY_PREFIX;
@@ -131,7 +131,7 @@ export async function unpack(format: string, data: string): Promise<string> {
 /* ---------- réglages du compte (profiles) ---------- */
 interface Row { lang?: string | null; vinyl_style?: unknown; tutorial_seen?: boolean; is_first_login?: boolean }
 const tutDone = () => ONB.tour != null;
-const localProfile = (): Row => ({lang: getLang(), vinyl_style: loadVinyl(), tutorial_seen: tutDone(), is_first_login: !tutDone()});
+const localProfile = (): Row => ({lang: getLang(), vinyl_style: storedVinyl(), tutorial_seen: tutDone(), is_first_login: !tutDone()});
 const sameVinyl = (a: VinylStyle, b: VinylStyle) => a.finish === b.finish && a.primaryColor === b.primaryColor && a.secondaryColor === b.secondaryColor && a.opacity === b.opacity;
 
 async function pushProfile(p: Row): Promise<boolean> {
@@ -155,8 +155,8 @@ async function pullProfile(): Promise<boolean> {
   applying = true;
   try {
     if (isLang(r.lang)) await setLang(r.lang, r.lang === getLang() ? {quiet: true} : {}); else fix.lang = getLang();
-    if (r.vinyl_style && typeof r.vinyl_style === "object") { const v = cleanVinyl(r.vinyl_style); if (!sameVinyl(v, loadVinyl())) { saveVinyl(v); applyVinyl(v); } }
-    else fix.vinyl_style = loadVinyl();
+    if (r.vinyl_style && typeof r.vinyl_style === "object") { const v = cleanVinyl(r.vinyl_style); if (!sameVinyl(v, storedVinyl())) { saveVinyl(v); applyVinyl(); } }
+    else fix.vinyl_style = storedVinyl();
     if (r.tutorial_seen) { tutSent = true; if (!tutDone()) saveOnb({tour: "done"}); }
     else if (tutDone()) { fix.tutorial_seen = true; fix.is_first_login = false; }
   } finally { applying = false; }
@@ -281,7 +281,7 @@ function onKey(k: string) {
     if (data && !detachedDone && accountReady()) { detachedDone = true; const s = readSync(); if (s && !s.dirty) { s.dirty = true; writeSync(s); } }
     return;
   }
-  if (k === "vinyl-style") { void pushProfile({vinyl_style: loadVinyl()}); return; }
+  if (k === "vinyl-style") { void pushProfile({vinyl_style: storedVinyl()}); return; }
   if (k === "onboarding") { if (tutDone() && !tutSent) void pushProfile({tutorial_seen: true, is_first_login: false}); return; }
   if (!data) return;
   if (!S.dirty) { S.dirty = true; writeSync(S); }

@@ -10,18 +10,22 @@ import {fmtDate, fmtEur, nb, t as T, tk} from "../../i18n/i18n";
 import {CARDS} from "../../data/musee";
 import {BRIEFS} from "../../data/musee/courts/liste";
 import {LOGO_IDS} from "../../design/logo-art";
+import {ACCENTS} from "../../design/accents";
 import {TT_MODELS} from "../platine/models";
 import {TT_MATS} from "../platine/finish";
 import {FINISHES} from "../platine/vinyl-style";
-import {FOUNDER_VINYL, FREE_BRIEFS, FREE_CRATES, FREE_DECKS, FREE_LOGO_COLORS, FREE_LOGO_STYLES, FREE_MATS, FREE_TOURS, FREE_VINYLS, type Kind, type Want} from "./rules";
+import {FOUNDER_VINYL, FREE_ACCENTS, FREE_BRIEFS, FREE_CRATES, FREE_DECKS, FREE_LOGO_COLORS, FREE_LOGO_STYLES, FREE_MATS, FREE_TOURS, FREE_VINYLS, type Kind, type Want} from "./rules";
 import {can, isFounder, isPlus, onPlus, right, setRight} from "./plus";
 import {PRICES, till, type Offer} from "./till";
 
-/** l'étiquette posée sur ce qui est réservé ; rien si la personne y a droit */
+const wants = new WeakMap<HTMLElement, Want>();
+/** l'étiquette posée sur ce qui est réservé ; rien si la personne y a droit. Elle suit le droit toute seule : jamais « Plus » sur quelque chose d'ouvert. */
 export function tag(w: Want, host: HTMLElement): HTMLElement {
+  wants.set(host, w); host.classList.add("plusw"); host.querySelector(":scope>.plusb")?.remove();
   if (can(w)) return host;
   const founder = w.t === "vinyl" && w.id === FOUNDER_VINYL, x = el("em", "plusb" + (founder ? " f" : ""), founder ? T("Fondateur") : "Plus"); host.classList.add("plusl"); host.appendChild(x); return host;
 }
+onPlus(() => document.querySelectorAll<HTMLElement>(".plusw").forEach(h => { const w = wants.get(h); if (w) tag(w, h); }));
 /** permis : go() tout de suite ; réservé : la page Tuneaway+, puis go() si la personne la prend */
 export function gate(w: Want, go: () => void, look?: () => {name: string; pic?: HTMLElement | null}) {
   if (can(w)) { go(); return; }
@@ -36,6 +40,7 @@ const GAINS = (): [string, number, number | null][] => [
   [T("Matériaux"), FREE_MATS.length, TT_MATS.length],
   [T("Styles de disque"), FREE_VINYLS.length, FINISHES.filter(f => f[0] !== FOUNDER_VINYL).length],
   [T("Logos"), FREE_LOGO_COLORS.length * FREE_LOGO_STYLES.length, LOGO_IDS.length],
+  [T("Couleurs de l'appli"), FREE_ACCENTS.length, ACCENTS.length],
   [T("Playlists"), FREE_CRATES, null]
 ];
 const NAMES: Record<Kind, string> = {an: tk("Un an"), mois: tk("Un mois"), fondateur: tk("Fondateur")};
@@ -92,7 +97,7 @@ export function drawPlus(b: HTMLElement, redraw: () => void) {
   t.append(el("b", "", "Tuneaway+"), sub); d.append(t, act);
   const paint = () => {
     const r = isPlus() ? right() : null;
-    sub.textContent = !r ? T("Tout le Musée, toutes les platines, tous les disques") : r.kind === "fondateur" ? T("Fondateur, à vie") : T("Jusqu'au {0}", {0: fmtDate(new Date(r.end!), {day: "numeric", month: "long", year: "numeric"})});
+    sub.textContent = !r ? T("Tout le Musée, toutes les platines, tous les disques") : r.test ? T("Essai : jusqu'à la fermeture") : r.kind === "fondateur" ? T("Fondateur, à vie") : T("Jusqu'au {0}", {0: fmtDate(new Date(r.end!), {day: "numeric", month: "long", year: "numeric"})});
     act.textContent = !r ? T("Découvrir") : r.test ? T("Repasser en gratuit") : r.kind === "fondateur" ? T("Merci") : T("Gérer");
   };
   d.addEventListener("click", () => {

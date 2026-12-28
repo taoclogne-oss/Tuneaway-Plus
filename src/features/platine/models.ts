@@ -8,6 +8,7 @@
    view = cadre du dessin, dans le repère commun (axe du disque 130,140) ; disc = rayon du disque ; pivot et angles du bras (la pointe reste sur les sillons : testé).
    ===================================================================== */
 import {tk} from "../../i18n/i18n";
+import {permitted} from "../../core/guard";
 import {fixLook, ttLook, type Look} from "./finish";
 
 export type PanelModel = "auto" | "mix" | "retro";
@@ -27,9 +28,10 @@ const LOOKS: Record<Exclude<DeckModel, "dj">, Look> = {ref: {color: "graphite", 
 
 type Bag = {[k: string]: unknown};
 /** la platine choisie (rien de choisi : la référence) */
-export const ttModel = (s: Bag): DeckModel => TT_MODELS.some(m => m[0] === s.ttModel) ? s.ttModel as DeckModel : "ref";
+export const ttModel = (s: Bag): DeckModel => TT_MODELS.some(m => m[0] === s.ttModel) && permitted("deck", s.ttModel as string) ? s.ttModel as DeckModel : "ref";
 /** la finition d'une platine */
-export function lookFor(s: Bag, m: DeckModel = ttModel(s)): Look {
+export function lookFor(s: Bag, m: DeckModel = ttModel(s)): Look { const l = kept(s, m); return permitted("mat", l.mat) ? l : fixLook(l.color === "noyer" ? "noir" : l.color, "mat"); }
+function kept(s: Bag, m: DeckModel): Look {
   if (m === "dj") return ttLook(s);
   const f = (s.ttFins as Record<string, Partial<Look>> | undefined)?.[m];
   return f && typeof f === "object" ? fixLook(f.color, f.mat) : {...LOOKS[m]};

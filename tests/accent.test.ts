@@ -2,7 +2,7 @@ import {describe, it, expect, vi} from "vitest";
 import {readFileSync} from "node:fs";
 import {ACCENTS, accentVars, contrast} from "../src/design/accents";
 const root = document.documentElement;
-const fresh = async (set?: object) => { vi.resetModules(); localStorage.clear(); root.removeAttribute("style"); if (set) localStorage.setItem("ph17:set", JSON.stringify(set)); return import("../src/app/accent"); };
+const fresh = async (set?: object) => { vi.resetModules(); localStorage.clear(); localStorage.setItem("ph17auth:plus", '{"kind":"fondateur","at":1}'); /* avec Plus : toutes les couleurs */ root.removeAttribute("style"); if (set) localStorage.setItem("ph17:set", JSON.stringify(set)); return import("../src/app/accent"); };
 
 describe("couleur de l'appli", () => {
   it("les couleurs du logo sauf le noir ; l'orange officiel ne pose rien", () => {

@@ -355,7 +355,7 @@ describe("textes de la Platine", () => {
   it("Automatique, Console et Rétro : chaque bouton dessiné fait quelque chose", async () => {
     const {HITS} = await import("../src/features/platine/trio"), {GAUGE} = await import("../src/features/platine/models");
     for (const m of ["auto", "mix", "retro"] as const) {
-      localStorage.setItem("ph17:set", JSON.stringify({ttModel: m, crackle: false}));
+      localStorage.setItem("ph17:set", JSON.stringify({ttModel: m, crackle: false})); localStorage.setItem("ph17auth:plus", '{"kind":"fondateur","at":1}');   // platines de Tuneaway+
       const {pl, V} = await freshDeck(), c = await import("../src/features/platine/controls"), st = await import("../src/core/store"); await pl.load(FOR_YOU);
       const deck = V.querySelector<HTMLElement>(".rega")!, q = (k: string) => deck.querySelector<HTMLElement>(".tt-hit." + k)!, tap = (k: string) => q(k).click(), msg = () => document.getElementById("toast")!.textContent;
       expect(deck.dataset.model).toBe(m); expect(deck.querySelectorAll(".tt-hit")).toHaveLength(HITS[m].length + 1); expect(deck.querySelector(".tt-brand")!.textContent).toBe("TUNEAWAY");
