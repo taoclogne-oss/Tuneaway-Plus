@@ -15,8 +15,8 @@ export const FREE_BRIEFS: readonly string[] = [
   "qawwali", "bhangra", "cantopop", "enka", "trot", "gamelan"
 ];
 export const FREE_DECKS: readonly string[] = ["ref", "dj"];
-/** l'aluminium est gratuit : c'est la matière d'origine de l'Audiophile, la platine par défaut */
-export const FREE_MATS: readonly string[] = ["mat", "laque", "alu"];
+/** l'aluminium est dans Plus (Tao, 28/12) : sans Plus, l'Audiophile, d'origine en aluminium graphite, se montre en graphite mat (models.ts, lookFor) */
+export const FREE_MATS: readonly string[] = ["mat", "laque"];
 export const FREE_VINYLS: readonly string[] = ["classic", "opaque", "split"];
 export const FREE_LOGO_COLORS: readonly string[] = ["orange", "noir", "blanc"];
 export const FREE_LOGO_STYLES: readonly string[] = ["uni", "nuance"];
