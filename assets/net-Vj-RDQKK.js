@@ -1,1 +1,0 @@
-function e(e,t={},n=!t.method||t.method===`GET`?12e3:3e4){return fetch(e,typeof AbortSignal<`u`&&AbortSignal.timeout?{...t,signal:AbortSignal.timeout(n)}:t)}export{e as t};
